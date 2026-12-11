@@ -1,0 +1,14 @@
+{
+  "title": "新长篇",
+  "font": "SimSun",
+  "manuscript_dir": "02_正文",
+  "registry": "00_设定集/03_人物档案/registry.json",
+  "editorial": {
+    "approval": "author-explicit",
+    "chapter_word_target": null,
+    "recent_summary_chapters": 6,
+    "summary_length_hint": "150–300 字，可按项目调整",
+    "style_profile": "00_设定集/00_创作总纲与基调.md",
+    "state_dir": "03_状态与连续性"
+  }
+}

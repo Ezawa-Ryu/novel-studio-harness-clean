@@ -1,3 +1,31 @@
-# Novel Studio Harness
+# Novel Studio 小说工作区插件 · 0.2.1
 
-小说工作区插件，适用于 DeepSeek Harness Desktop。
+适用于 DeepSeek Harness Desktop 0.2.2-rc.5。侧栏只增加「创建小说工作区」。小说资料、三位 Agent 的会话和额外普通会话都跟着原生工作区走。
+
+## 使用
+
+1. 在 Harness 打开「插件 → 添加插件」，选择本地目录，指向本文件所在目录。若已从同一目录安装旧版，完全退出并重开 Harness，使其载入更新。
+2. 点击「创建小说工作区」，输入小说名和存放位置，然后确认。请为新小说使用一个新目录名。新建时会把填写的小说名写入 config.yaml，供文档导出使用。
+3. 插件登记原生工作区，绑定 L1、L2、L3 三个角色，用当前默认模型分别发送一条只确认角色的启动消息。签到约定为一行，并要求不调用工具和不读取文件。项目检查等作者派活。聊天启动后会直接列在下方工作区分组内。点角色会话即可看到启动回复。额外对话使用 Harness 原生「新会话」。
+4. 启动时三个角色会话使用 Harness 的只读权限。以后要让 Agent 按作者批准的范围落盘，可在相应会话的权限菜单中选择工作区写入。小说层级与用户审批规则继续适用。
+5. 如果创建过程报错，先检查是否有可用的默认模型，再用同一个父目录和小说名重试。插件使用持久化的会话 ID 和消息 ID，避免重复开会话或重复提交已接收的启动消息。若 Harness 已接收消息但模型调用失败，请在相应会话使用 Harness 的重试。
+
+本版的创建入口用于新小说。已有项目的书名、正文与历史消息均不会随安装更新。0.1.x 创建的工作区和对话会保留，旧项目的会话归属需要另外迁移。
+
+## 个性化和脚本
+
+在小说目录的 Novel Studio 文件夹修改各层的「交流方式」和项目的「正文文风.md」。脚本也在同一目录。Word/PDF 导出和快照用法如下。
+
+~~~powershell
+python "Novel Studio/scripts/novel.py" --root . export --volume "卷一" --format docx --out "../卷稿.docx" --dry-run
+python "Novel Studio/scripts/novel.py" --root . snapshot --include "02_正文" --out "../before.zip"
+python -X utf8 "Novel Studio/scripts/novel.py" snapshot-diff --before "../before.zip" --after "../after.zip"
+~~~
+
+导出需要 Python 3.10+ 和 Novel Studio/requirements.txt 中对应依赖。
+
+## 验证
+
+用独立 rc.5 实例和本机模拟模型检验了原生工作区归属、三个角色预设、三个非空会话、三条角色回复、只读权限和额外普通会话。重复创建不提交新的启动消息。部分失败和已有目录保护另做了模拟测试。未在你的日常 Desktop 窗口安装或测试，原小说工程保持原样。
+
+0.2.1 模拟回归确认：含中文与符号的项目名写入标题，同名重试保留作者后来改的书名；三个本机模拟请求均带一行签到规则与对应预设，重复提交未增加调用。实际模型用量受 Harness 和模型配置影响。

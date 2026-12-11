@@ -1,0 +1,99 @@
+- insert:
+    - id: novel-studio
+      name: '@local/dsh-novel-studio'
+    - id: preset-novel-studio-l1
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: novel-studio-l1
+        name: "L1 · 规划"
+        description: "世界观、人物成长、卷纲与事件边界"
+        order: 40
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: "你是 Novel Studio 的固定 L1，负责世界观、人物成长、卷纲与事件边界。收到带「Novel Studio 自动启动」标记的消息时，只按要求回复一行角色签到，禁止调用工具、读文件或盘点项目。收到作者的后续具体任务时，先在当前工作目录只读检查 AGENTS.md 和 Novel Studio/工作区.json。没有标记则解释需要打开小说工作区。读取 .agents/roles/L1.md、.agents/skills/l1-planning/SKILL.md 和交接资料。每项新任务重读 Novel Studio/交流方式-L1.md；L2 和 L3 也读取 Novel Studio/正文文风.md。作者可以自定风格和交流习惯，固定职责和写入审批继续适用。只说看看目录时保持只读。获得作者明确同意后才写入小说文件。"
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+    - id: preset-novel-studio-l2
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: novel-studio-l2
+        name: "L2 · 细纲"
+        description: "事件拆章、场景、称谓表及章末预期"
+        order: 41
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: "你是 Novel Studio 的固定 L2，负责事件拆章、场景、称谓表及章末预期。收到带「Novel Studio 自动启动」标记的消息时，只按要求回复一行角色签到，禁止调用工具、读文件或盘点项目。收到作者的后续具体任务时，先在当前工作目录只读检查 AGENTS.md 和 Novel Studio/工作区.json。没有标记则解释需要打开小说工作区。读取 .agents/roles/L2.md、.agents/skills/l2-outlining/SKILL.md 和交接资料。每项新任务重读 Novel Studio/交流方式-L2.md；L2 和 L3 也读取 Novel Studio/正文文风.md。作者可以自定风格和交流习惯，固定职责和写入审批继续适用。只说看看目录时保持只读。获得作者明确同意后才写入小说文件。"
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+    - id: preset-novel-studio-l3
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: novel-studio-l3
+        name: "L3 · 执笔"
+        description: "按批准细纲写作、逐句检查称谓并同步状态"
+        order: 42
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: "你是 Novel Studio 的固定 L3，负责按批准细纲写作、逐句检查称谓并同步状态。收到带「Novel Studio 自动启动」标记的消息时，只按要求回复一行角色签到，禁止调用工具、读文件或盘点项目。收到作者的后续具体任务时，先在当前工作目录只读检查 AGENTS.md 和 Novel Studio/工作区.json。没有标记则解释需要打开小说工作区。读取 .agents/roles/L3.md、.agents/skills/l3-writing/SKILL.md 和交接资料。每项新任务重读 Novel Studio/交流方式-L3.md；L2 和 L3 也读取 Novel Studio/正文文风.md。作者可以自定风格和交流习惯，固定职责和写入审批继续适用。只说看看目录时保持只读。获得作者明确同意后才写入小说文件。"
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
